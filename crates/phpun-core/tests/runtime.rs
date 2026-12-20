@@ -1102,7 +1102,10 @@ error_reporting(0);
 $q = [];
 set_error_handler(function($s, $m) use (&$q) { $q[] = [$s, $m]; return true; });
 try { mod_left(1); } catch (Throwable $e) { echo get_class($e), "\n"; }
+foreach ($q as $x) { echo $x[0], ':', $x[1], "\n"; }
 echo 'quiet=', count($q), "\n";
+restore_error_handler();
+try { mod_left(1); } catch (Throwable $e) { echo get_class($e), "\n"; }
 "#,
         &[],
     );
@@ -1110,6 +1113,6 @@ echo 'quiet=', count($q), "\n";
     assert_eq!(err, "");
     assert_eq!(
         out,
-        "DivisionByZeroError\n0\nDivisionByZeroError:Modulo by zero\nDivisionByZeroError:Modulo by zero\n0\n1\nDivisionByZeroError:Modulo by zero\n2:The float NAN is not representable as an int, cast occurred\n8192:Implicit conversion from float NAN to int loses precision\n2:The float NAN is not representable as an int, cast occurred\n8192:Implicit conversion from float NAN to int loses precision\n2:The float INF is not representable as an int, cast occurred\n2:The float -INF is not representable as an int, cast occurred\n8192:Implicit conversion from float 1.5 to int loses precision\nDivisionByZeroError\nquiet=0\n"
+        "DivisionByZeroError\n0\nDivisionByZeroError:Modulo by zero\nDivisionByZeroError:Modulo by zero\n0\n1\nDivisionByZeroError:Modulo by zero\n2:The float NAN is not representable as an int, cast occurred\n8192:Implicit conversion from float NAN to int loses precision\n2:The float NAN is not representable as an int, cast occurred\n8192:Implicit conversion from float NAN to int loses precision\n2:The float INF is not representable as an int, cast occurred\n2:The float -INF is not representable as an int, cast occurred\n8192:Implicit conversion from float 1.5 to int loses precision\nDivisionByZeroError\n2:The float NAN is not representable as an int, cast occurred\n8192:Implicit conversion from float NAN to int loses precision\nquiet=2\nDivisionByZeroError\n"
     );
 }
